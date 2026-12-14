@@ -1,0 +1,16 @@
+# Dependencies of formula-det-yolo (Python 3.12), pinned to the versions the published model was trained with.
+# Only the direct dependencies are listed; pip resolves the rest.
+
+# Training and export (the Linux torch wheels on PyPI include CUDA)
+torch==2.15.0
+torchvision==0.29.2
+ultralytics==8.4.208
+onnx==1.23.2
+onnxruntime==1.31.1
+
+# Images and data
+opencv-python==5.0.0.93
+pillow==13.0.0
+numpy==2.4.6
+pyyaml==6.0.3
+tqdm==4.70.1

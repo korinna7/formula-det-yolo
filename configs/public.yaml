@@ -1,0 +1,48 @@
+# Public part of the training mix of the shipped model: about half of it. The rest are
+# private web-page renders, so this recipe does not rebuild the shipped model.
+#
+# Run:  python build_data.py --recipe configs/public.yaml [--data-root DIR] [--dry-run]
+#
+# Raw inputs expected under the data root (default: datasets/ of the repo; --data-root overrides it):
+#   IBEM_dataset/
+#   external/CnMFD/data/
+#   external/OmniDocBench/
+#   external/os-atlas-desktop/images/
+#   external/screenspot-v2/raw/
+# `{data}` in an argument is replaced by the data root. A set that already exists is skipped.
+#
+# ScreenSpot-v2 tiles are a test set only and never enter the mix.
+
+sets:
+  - {name: ibem_crops, builder: build_ibem}
+  - {name: ibem_bands, builder: build_supplement, args: [--base, "{data}/ibem_crops", --seed, "42"]}
+  - {name: ibem_textneg, builder: build_text_negative_dataset}
+  - {name: cnmfd, builder: build_cnmfd, args: [--seed, "42"]}
+  - {name: omnidocbench, builder: build_omnidocbench, args: [--seed, "42"]}
+  - name: os-atlas_tiles
+    builder: build_screenshot_tiles
+    args: [--images, "{data}/external/os-atlas-desktop/images", --split, train]
+  - name: screenspot-v2_tiles
+    builder: build_screenshot_tiles
+    args:
+      - --images
+      - "{data}/external/screenspot-v2/raw/screenspotv2_image"
+      - --groups
+      - "{data}/external/screenspot-v2/raw/screenspot_desktop_v2.json"
+      - "{data}/external/screenspot-v2/raw/screenspot_web_v2.json"
+      - "{data}/external/screenspot-v2/raw/screenspot_mobile_v2.json"
+      - --per-image
+      - "3"
+      - --split
+      - val
+
+mix:
+  name: mix_public
+  seed: 42
+  src:
+    - ibem_crops
+    - ibem_bands
+    - ibem_textneg
+    - cnmfd:1:3000
+    - omnidocbench:2
+    - os-atlas_tiles:1:3000

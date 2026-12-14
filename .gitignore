@@ -1,0 +1,32 @@
+# Python environments and bytecode
+.venv*/
+venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local data, weights and training output (not in git)
+datasets/
+models/
+runs/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.bin
+
+# Caches and archives
+cache/
+.cache/
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.parquet
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*:Zone.Identifier
